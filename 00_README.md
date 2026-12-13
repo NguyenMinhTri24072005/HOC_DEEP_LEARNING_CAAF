@@ -21,12 +21,13 @@ HOC_DEEP_LEARNING_CAAF/
 │   ├── P0_NEN_TANG/           Bài 1–3
 │   ├── P1_MANG_NO_RON/        Bài 4 trở đi (tạo khi có bài)
 │   └── ...
-└── 03_NGUON_NOTEBOOK/         code Python dựng và tự kiểm notebook (Claude dùng)
-    ├── build_common.py        bộ dựng dùng chung: ô chấm, safe(), run_check()
-    ├── fakect.py              khối CT giả lập make_fake_ct()
-    ├── md_cho_vscode.py       chuyển bản xuất giáo trình sang dạng đọc tốt trong VS Code
-    ├── b2/                    exercises.py, build.py của Bài 2B
-    └── b3/                    ex3a.py, ex3b.py
+├── 03_NGUON_NOTEBOOK/         code Python dựng và tự kiểm notebook (Claude dùng)
+│   ├── build_common.py        bộ dựng dùng chung: ô chấm, safe(), run_check()
+│   ├── fakect.py              khối CT giả lập make_fake_ct()
+│   ├── md_cho_vscode.py       chuyển bản xuất giáo trình sang dạng đọc tốt trong VS Code
+│   ├── b2/                    exercises.py, build.py của Bài 2B
+│   └── b3/                    ex3a.py, ex3b.py
+└── 04_CHAY_THU/               nháp: chạy thử ví dụ trong giáo trình, không chấm điểm
 ```
 
 ## Tiến độ
