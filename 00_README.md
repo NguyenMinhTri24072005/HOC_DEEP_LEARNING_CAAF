@@ -8,15 +8,16 @@ Mỗi lần mở thư mục này để làm tiếp, Claude đọc tệp này tr�
 
 - **Bản chính (sửa ở đây):** Claude Doc "Học Deep Learning qua dự án CAAF-ResUNet"
   https://claude.ai/artifact/16Cfs2dkQBgMDBfyaynTu6
-- `01_GIAO_TRINH/GiaoTrinh_DeepLearning_CAAF.md` là **bản đọc** trong VS Code (mở rồi bấm Ctrl+Shift+V để xem preview) và để Claude đối chiếu. Không sửa tay tệp này: mọi chỉnh sửa làm trên bản chính, rồi Claude xuất lại để ghi đè.
-- Khi xuất lại, Claude chạy `03_NGUON_NOTEBOOK/md_cho_vscode.py` trên bản xuất: công thức thành `$$...$$` để preview hiển thị được, mục đáp án thành `<details>` để vẫn ẩn như trong bản chính.
+- `01_GIAO_TRINH/` là **bản đọc** trong VS Code (mở tệp rồi bấm Ctrl+Shift+V để xem preview), chia mỗi bài một tệp: `00_MucLuc.md` (cách dùng, lộ trình, liên kết tới các bài) và `BaiNN_<TenNgan>.md` (bài N gồm cả các phần A, B). Đầu và cuối mỗi tệp có liên kết Mục lục / Bài trước / Bài sau.
+- Không sửa tay các tệp này: mọi chỉnh sửa làm trên bản chính, rồi Claude xuất lại để ghi đè.
+- Khi xuất lại, Claude chạy `python 03_NGUON_NOTEBOOK/tach_giao_trinh.py <bản xuất.md> 01_GIAO_TRINH`. Script này gọi luôn các bước của `md_cho_vscode.py` (công thức thành `$$...$$`, mục đáp án thành `<details>`). Bài mới cần tên tệp ngắn thì thêm vào từ điển `TEN_NGAN` trong script.
 
 ## Cấu trúc thư mục
 
 ```
 HOC_DEEP_LEARNING_CAAF/
 ├── 00_README.md               tệp này: chỉ mục, tiến độ, quy ước
-├── 01_GIAO_TRINH/             bản chụp giáo trình (.md), có thể thêm bản .pdf để đọc
+├── 01_GIAO_TRINH/             bản đọc giáo trình: 00_MucLuc.md + mỗi bài một tệp BaiNN_*.md
 ├── 02_THUC_HANH/              notebook của người học, mỗi phần một thư mục
 │   ├── P0_NEN_TANG/           Bài 1–3
 │   ├── P1_MANG_NO_RON/        Bài 4 trở đi (tạo khi có bài)
@@ -24,7 +25,8 @@ HOC_DEEP_LEARNING_CAAF/
 ├── 03_NGUON_NOTEBOOK/         code Python dựng và tự kiểm notebook (Claude dùng)
 │   ├── build_common.py        bộ dựng dùng chung: ô chấm, safe(), run_check()
 │   ├── fakect.py              khối CT giả lập make_fake_ct()
-│   ├── md_cho_vscode.py       chuyển bản xuất giáo trình sang dạng đọc tốt trong VS Code
+│   ├── md_cho_vscode.py       sửa công thức và mục đáp án cho VS Code preview
+│   ├── tach_giao_trinh.py     tách bản xuất giáo trình thành từng tệp bài
 │   ├── b2/                    exercises.py, build.py của Bài 2B
 │   └── b3/                    ex3a.py, ex3b.py
 └── 04_CHAY_THU/               nháp: chạy thử ví dụ trong giáo trình, không chấm điểm
@@ -56,7 +58,7 @@ Cập nhật bảng này mỗi khi xong một bài.
 2. Hỏi người học xem trước dàn ý bài mới; duyệt xong mới soạn.
 3. Viết `03_NGUON_NOTEBOOK/b<số>/ex<số>.py`, dựng notebook bằng `build_common.verify_and_write`, kiểm tra lời giải mẫu và bản để trống.
 4. Đưa bài giảng vào bản chính (Claude Doc) dưới dạng đề xuất để người học duyệt.
-5. Lưu notebook vào `02_THUC_HANH/P<phần>_.../`. Sau khi người học duyệt bài, xuất lại giáo trình dạng Markdown, chạy `md_cho_vscode.py`, ghi đè bản đọc, cập nhật bảng tiến độ ở trên.
+5. Lưu notebook vào `02_THUC_HANH/P<phần>_.../`. Sau khi người học duyệt bài, xuất lại giáo trình dạng Markdown, chạy `tach_giao_trinh.py` để ghi đè các tệp trong `01_GIAO_TRINH/`, cập nhật bảng tiến độ ở trên.
 
 ## Môi trường
 
