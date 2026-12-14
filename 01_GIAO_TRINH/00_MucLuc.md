@@ -36,7 +36,7 @@ Lộ trình gồm 28 bài trong 10 phần. Mỗi bài dựa trên kiến thức 
 | --- | --- | --- | --- |
 | 0. Nền tảng | 1 | Bài toán: ảnh CT, đơn vị HU, patch, mặt nạ | `src/data/ct_utils.py`, `preprocess_*.py` |
 | 0. Nền tảng | 2 | Python tối thiểu để đọc code dự án | `configs/*.yaml`, `src/train.py` |
-| 0. Nền tảng | 3 | Mảng, vector, ma trận, tensor và shape | `src/data/dataset.py` |
+| 0. Nền tảng | 3 | 3A: NumPy (mảng, shape, ma trận) · 3B: Tensor PyTorch | `src/data/dataset.py` |
 | 1. Mạng nơ-ron | 4 | Nơ-ron, trọng số, bias; ReLU, sigmoid, softmax | `src/models/` |
 | 1. Mạng nơ-ron | 5 | Hàm mất mát; Binary Cross-Entropy | `src/losses/bal.py` |
 | 1. Mạng nơ-ron | 6 | Gradient descent và learning rate | `src/train.py` (AdamW) |
@@ -67,8 +67,8 @@ Lộ trình gồm 28 bài trong 10 phần. Mỗi bài dựa trên kiến thức 
 
 - [Bài 1](Bai01_CT_HU_Patch_MatNa.md): 1. Bài toán của dự án: ảnh CT, HU, patch và mặt nạ
 - [Bài 2](Bai02_Python_OOP.md): 2. Python tối thiểu để đọc code dự án; 2A. Lập trình hướng đối tượng (OOP) qua dự án; 2B. Thực hành Python và OOP
-- [Bài 3](Bai03_NumPy_Tensor.md): 3A. NumPy, ma trận và matplotlib
+- [Bài 3](Bai03_NumPy_Tensor.md): 3A. NumPy, ma trận và matplotlib; 3B. Tensor PyTorch
 
 ## Bài tiếp theo
 
-Bài 3 (Mảng, vector, ma trận, tensor và shape) sẽ được thêm vào đây sau khi bạn làm xong notebook Bài 2B (đạt từ 67/74 phép chấm trở lên).
+Bài 4 (mở đầu Phần 1: nơ-ron và mạng nơ-ron) sẽ được thêm vào đây sau khi bạn làm xong hai notebook Bai3A_ThucHanh_NumPy.ipynb và Bai3B_ThucHanh_Tensor.ipynb (đạt khoảng 90% phép chấm mỗi notebook trở lên).

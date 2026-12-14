@@ -6,18 +6,21 @@ Mỗi lần mở thư mục này để làm tiếp, Claude đọc tệp này tr�
 
 ## Bản chính của giáo trình
 
-- **Bản chính (sửa ở đây):** Claude Doc "Học Deep Learning qua dự án CAAF-ResUNet"
-  https://claude.ai/artifact/16Cfs2dkQBgMDBfyaynTu6
-- `01_GIAO_TRINH/` là **bản đọc** trong VS Code (mở tệp rồi bấm Ctrl+Shift+V để xem preview), chia mỗi bài một tệp: `00_MucLuc.md` (cách dùng, lộ trình, liên kết tới các bài) và `BaiNN_<TenNgan>.md` (bài N gồm cả các phần A, B). Đầu và cuối mỗi tệp có liên kết Mục lục / Bài trước / Bài sau.
-- Không sửa tay các tệp này: mọi chỉnh sửa làm trên bản chính, rồi Claude xuất lại để ghi đè.
-- Khi xuất lại, Claude chạy `python 03_NGUON_NOTEBOOK/tach_giao_trinh.py <bản xuất.md> 01_GIAO_TRINH`. Script này gọi luôn các bước của `md_cho_vscode.py` (công thức thành `$$...$$`, mục đáp án thành `<details>`). Bài mới cần tên tệp ngắn thì thêm vào từ điển `TEN_NGAN` trong script.
+- **Bản chính là các tệp Markdown trong `01_GIAO_TRINH/`** (từ 2026-12-14). Mọi chỉnh sửa, bài mới, ví dụ mới đều viết thẳng vào đây. Đọc trong VS Code: mở tệp rồi bấm Ctrl+Shift+V.
+- `00_MucLuc.md`: cách dùng, lộ trình, liên kết tới các bài. `BaiNN_<TenNgan>.md`: bài N gồm cả các phần A, B. Đầu và cuối mỗi tệp có liên kết Mục lục / Bài trước / Bài sau. Ảnh minh họa nằm trong `01_GIAO_TRINH/hinh/`.
+- Claude Doc cũ (https://claude.ai/artifact/16Cfs2dkQBgMDBfyaynTu6) chỉ còn là bản lưu, không cập nhật nữa. `tach_giao_trinh.py` và `md_cho_vscode.py` là công cụ của thời kỳ đó, giữ lại để tham khảo.
+- Quy ước viết Markdown để preview VS Code hiển thị đúng:
+  - Công thức: khối `$$ ... $$`. Không dùng `\[ ... \]`; dấu ngoặc vuông trong câu chữ viết thẳng `[ ]`.
+  - Đáp án, lời giải ẩn: `<details><summary>Lời giải</summary>`, dòng trống, nội dung, dòng trống, `</details>`.
+  - Mỗi mục lý thuyết kết thúc bằng `#### Tự tay chạy thử`: code ngắn có `print`, khối Kết quả (chạy thật), Điểm cần thấy, Tự viết kèm kết quả đúng và lời giải ẩn.
+  - Mọi con số và kết quả in ra phải lấy từ code đã chạy thật (lưu code trong `03_NGUON_NOTEBOOK/b<số>/`).
 
 ## Cấu trúc thư mục
 
 ```
 HOC_DEEP_LEARNING_CAAF/
 ├── 00_README.md               tệp này: chỉ mục, tiến độ, quy ước
-├── 01_GIAO_TRINH/             bản đọc giáo trình: 00_MucLuc.md + mỗi bài một tệp BaiNN_*.md
+├── 01_GIAO_TRINH/             BẢN CHÍNH của giáo trình: 00_MucLuc.md, BaiNN_*.md, hinh/
 ├── 02_THUC_HANH/              notebook của người học, mỗi phần một thư mục
 │   ├── P0_NEN_TANG/           Bài 1–3
 │   ├── P1_MANG_NO_RON/        Bài 4 trở đi (tạo khi có bài)
@@ -25,10 +28,10 @@ HOC_DEEP_LEARNING_CAAF/
 ├── 03_NGUON_NOTEBOOK/         code Python dựng và tự kiểm notebook (Claude dùng)
 │   ├── build_common.py        bộ dựng dùng chung: ô chấm, safe(), run_check()
 │   ├── fakect.py              khối CT giả lập make_fake_ct()
-│   ├── md_cho_vscode.py       sửa công thức và mục đáp án cho VS Code preview
-│   ├── tach_giao_trinh.py     tách bản xuất giáo trình thành từng tệp bài
+│   ├── md_cho_vscode.py       (cũ) sửa bản xuất từ Claude Doc cho VS Code
+│   ├── tach_giao_trinh.py     (cũ) tách bản xuất Claude Doc thành từng tệp bài
 │   ├── b2/                    exercises.py, build.py của Bài 2B
-│   └── b3/                    ex3a.py, ex3b.py
+│   └── b3/                    ex3a.py, ex3b.py, vidu3a.py (ví dụ Tự tay chạy thử)
 └── 04_CHAY_THU/               nháp: chạy thử ví dụ trong giáo trình, không chấm điểm
 ```
 
@@ -52,13 +55,13 @@ Cập nhật bảng này mỗi khi xong một bài.
 - Ngưỡng qua bài: khoảng 90% phép chấm của notebook.
 - Mọi con số trong bài giảng lấy từ code đã chạy thật; mọi lời giải mẫu phải đạt hết phép chấm, bản để trống phải chạy không lỗi.
 
-## Quy trình khi Claude thêm một bài mới
+## Quy trình khi Claude thêm hoặc sửa bài
 
-1. Đọc tệp này và bản chụp giáo trình để biết đang ở bài nào, bài trước đã dạy gì.
-2. Hỏi người học xem trước dàn ý bài mới; duyệt xong mới soạn.
-3. Viết `03_NGUON_NOTEBOOK/b<số>/ex<số>.py`, dựng notebook bằng `build_common.verify_and_write`, kiểm tra lời giải mẫu và bản để trống.
-4. Đưa bài giảng vào bản chính (Claude Doc) dưới dạng đề xuất để người học duyệt.
-5. Lưu notebook vào `02_THUC_HANH/P<phần>_.../`. Sau khi người học duyệt bài, xuất lại giáo trình dạng Markdown, chạy `tach_giao_trinh.py` để ghi đè các tệp trong `01_GIAO_TRINH/`, cập nhật bảng tiến độ ở trên.
+1. Đọc tệp này, `01_GIAO_TRINH/00_MucLuc.md` và tệp bài liên quan để biết đang ở bài nào, bài trước đã dạy gì.
+2. Bài mới: cho người học xem trước dàn ý; duyệt xong mới soạn.
+3. Chạy mọi ví dụ trong `03_NGUON_NOTEBOOK/b<số>/` để lấy kết quả thật; viết `ex<số>.py`, dựng notebook bằng `build_common.verify_and_write`, kiểm tra lời giải mẫu và bản để trống.
+4. Viết bài thẳng vào `01_GIAO_TRINH/BaiNN_*.md` (bài mới: tệp mới, thêm liên kết Bài trước / Bài sau ở các tệp kề nó và một dòng trong mục "Các bài" của `00_MucLuc.md`).
+5. Lưu notebook vào `02_THUC_HANH/P<phần>_.../`, sửa đoạn "Bài tiếp theo" trong `00_MucLuc.md`, cập nhật bảng tiến độ ở trên.
 
 ## Môi trường
 
